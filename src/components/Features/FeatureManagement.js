@@ -118,7 +118,7 @@ const FeatureManagement = () => {
           className={`ml-4 p-1 rounded-full transition-colors ${
             enabled
               ? "text-blue-600 hover:text-blue-800"
-              : "text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:text-gray-500"
+              : "text-gray-400 hover:text-gray-600 dark:text-gray-400"
           }`}
         >
           {enabled ? (
@@ -230,7 +230,7 @@ const FeatureManagement = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {Object.entries(dashboardConfig).map(([key, value]) => (
               <div key={key} className="bg-gray-50 rounded-lg p-3">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                   {key
                     .replace(/([A-Z])/g, " $1")
                     .replace(/^./, (str) => str.toUpperCase())}

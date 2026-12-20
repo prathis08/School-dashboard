@@ -183,7 +183,7 @@ const ClassFeeStructure = () => {
                     <p className="text-lg font-bold text-gray-900 dark:text-white">
                       ₹{fee.annualAmount?.toLocaleString()}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
                       Annual
                     </p>
                   </div>
@@ -207,7 +207,7 @@ const ClassFeeStructure = () => {
           ) : (
             <div className="text-center py-12">
               <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-              <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-gray-600 dark:text-gray-400">
                 No fee structure defined for this class yet
               </p>
               <button
@@ -272,7 +272,7 @@ const ClassFeeStructure = () => {
                                   {feeType.name}
                                 </p>
                                 {feeType.description && (
-                                  <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                                  <p className="text-sm text-gray-500 dark:text-gray-400">
                                     {feeType.description}
                                   </p>
                                 )}
@@ -322,7 +322,7 @@ const ClassFeeStructure = () => {
 
               <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
                 <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
                     {Object.keys(selectedFees).length} fee types selected
                   </p>
                   <p className="text-lg font-bold text-blue-600">

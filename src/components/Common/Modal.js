@@ -71,7 +71,7 @@ Modal.propTypes = {
   title: PropTypes.string,
   size: PropTypes.oneOf(["sm", "md", "lg", "xl"]),
   closeOnBackdrop: PropTypes.bool,
-  children: PropTypes.node.isRequired,
+  children: PropTypes.node,
 };
 
 export default Modal;

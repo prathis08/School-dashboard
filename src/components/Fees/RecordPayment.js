@@ -5,7 +5,6 @@ import {
   IndianRupee,
   GraduationCap,
   CheckCircle,
-  Clock,
   AlertCircle,
   Calendar,
   CreditCard,
@@ -20,9 +19,19 @@ import {
   useStudentsWithFees,
   usePaymentMethods,
   useRecordEnhancedPayment,
-  useAcademicSessions,
 } from "../../hooks/useApiHooks";
 import { useToast } from "../../context/UIProvider";
+
+const DEFAULT_PAYMENT_METHODS = [
+  { key: "CASH", label: "Cash" },
+  { key: "CHEQUE", label: "Cheque" },
+  { key: "BANK_TRANSFER", label: "Bank Transfer" },
+  { key: "CREDIT_CARD", label: "Credit Card" },
+  { key: "DEBIT_CARD", label: "Debit Card" },
+  { key: "UPI", label: "UPI" },
+  { key: "ONLINE", label: "Online" },
+  { key: "WALLET", label: "Wallet" },
+];
 
 const RecordPayment = () => {
   const toast = useToast();
@@ -30,17 +39,9 @@ const RecordPayment = () => {
   const navigate = useNavigate();
 
   // API Hooks
-  const { data: academicSessionsResponse, isLoading: academicLoading } =
-    useAcademicSessions();
   const { data: paymentMethodsResponse, isLoading: paymentMethodsLoading } =
     usePaymentMethods();
   const recordPaymentMutation = useRecordEnhancedPayment();
-
-  // Get active academic year
-  const activeAcademicYear = useMemo(() => {
-    const sessions = academicSessionsResponse?.data || [];
-    return sessions.find((s) => s.isActive) || sessions[0];
-  }, [academicSessionsResponse]);
 
   // Fetch student data with studentId filter
   const { data: studentsResponse, isLoading: studentLoading } =
@@ -85,23 +86,11 @@ const RecordPayment = () => {
     WALLET: Wallet,
   };
 
-  // Default payment methods - API returns objects with { key, value, label }
-  const defaultPaymentMethods = [
-    { key: "CASH", label: "Cash" },
-    { key: "CHEQUE", label: "Cheque" },
-    { key: "BANK_TRANSFER", label: "Bank Transfer" },
-    { key: "CREDIT_CARD", label: "Credit Card" },
-    { key: "DEBIT_CARD", label: "Debit Card" },
-    { key: "UPI", label: "UPI" },
-    { key: "ONLINE", label: "Online" },
-    { key: "WALLET", label: "Wallet" },
-  ];
-
   // Handle both object format from API and string format
   const paymentMethods = useMemo(() => {
     const data = paymentMethodsResponse?.data;
     if (!data || !Array.isArray(data) || data.length === 0) {
-      return defaultPaymentMethods;
+      return DEFAULT_PAYMENT_METHODS;
     }
     // If API returns objects, use them; otherwise convert strings to objects
     if (typeof data[0] === "object") {
@@ -261,7 +250,7 @@ const RecordPayment = () => {
   };
 
   // Loading state
-  const isLoading = studentLoading || academicLoading || paymentMethodsLoading;
+  const isLoading = studentLoading || paymentMethodsLoading;
 
   if (isLoading) {
     return (

@@ -27,29 +27,6 @@ const Profile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [activeTab, setActiveTab] = useState("personal");
   const [successMessage, setSuccessMessage] = useState("");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    address: "",
-    dateOfBirth: "",
-    joiningDate: "",
-    department: "",
-    position: "",
-    qualification: "",
-    experience: "",
-    bio: "",
-    emergencyContact: {
-      name: "",
-      relationship: "",
-      phone: "",
-    },
-    socialMedia: {
-      linkedin: "",
-      twitter: "",
-    },
-  });
-
   const [tempData, setTempData] = useState({});
 
   // Update tempData when profileData changes
@@ -82,17 +59,16 @@ const Profile = () => {
         },
       };
       setTempData(normalizedData);
-      setFormData(normalizedData);
     }
   }, [profileData]);
 
   // Loading state
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
+      <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="mt-4 text-gray-600 dark:text-gray-400">
             Loading profile...
           </p>
         </div>
@@ -103,7 +79,7 @@ const Profile = () => {
   // Error state
   if (error) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
+      <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <div className="text-red-500 mb-4">
             <svg
@@ -140,9 +116,9 @@ const Profile = () => {
   // No profile data
   if (!profileData?.data) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
+      <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-gray-600 dark:text-gray-400">
             No profile data available
           </p>
         </div>
@@ -255,10 +231,10 @@ const Profile = () => {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
             {tempData.name || "User"}
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-gray-600 dark:text-gray-400">
             {tempData.position || "Position not specified"}
           </p>
-          <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             {tempData.department || "Department not specified"}
           </p>
           <div className="flex items-center mt-2 space-x-4">
@@ -272,7 +248,7 @@ const Profile = () => {
               {tempData.isActive ? "Active" : "Inactive"}
             </span>
             {tempData.userId && (
-              <span className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <span className="text-sm text-gray-500 dark:text-gray-400">
                 ID: {tempData.userId}
               </span>
             )}
@@ -659,7 +635,7 @@ const Profile = () => {
             <p className="text-gray-700 dark:text-gray-300">
               Add an extra layer of security to your account
             </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               Currently disabled
             </p>
           </div>

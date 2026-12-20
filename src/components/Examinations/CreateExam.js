@@ -158,7 +158,7 @@ const CreateExam = () => {
   }
 
   return (
-    <div className="p-6 w-full">
+    <div className="w-full">
       <div className="flex items-center mb-6">
         <button
           onClick={() => navigate("/examinations")}

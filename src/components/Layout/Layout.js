@@ -447,7 +447,7 @@ const Layout = ({ children }) => {
               <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
                 {userInfo.name}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 {userInfo.email}
               </p>
             </div>
@@ -479,7 +479,7 @@ const Layout = ({ children }) => {
             <div className="flex-1 max-w-lg mx-4 relative">
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Icons.Search className="h-5 w-5 text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500" />
+                  <Icons.Search className="h-5 w-5 text-gray-400 dark:text-gray-400" />
                 </div>
                 <input
                   type="text"
@@ -489,7 +489,7 @@ const Layout = ({ children }) => {
                   onBlur={() =>
                     setTimeout(() => setShowSearchResults(false), 200)
                   }
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   placeholder="Search dashboard features..."
                 />
               </div>
@@ -508,11 +508,11 @@ const Layout = ({ children }) => {
                           <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                             {item.name}
                           </p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">
                             {item.category}
                           </p>
                         </div>
-                        <Icons.ArrowRight className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500" />
+                        <Icons.ArrowRight className="w-4 h-4 text-gray-400 dark:text-gray-400" />
                       </div>
                     </div>
                   ))}

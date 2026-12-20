@@ -3,7 +3,7 @@ import FeeStructureManagement from "./Enhanced/FeeStructureManagement";
 
 const FeeCreation = () => {
   return (
-    <div className="p-6">
+    <div className="w-full">
       <FeeStructureManagement />
     </div>
   );

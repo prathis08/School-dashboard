@@ -4,7 +4,6 @@ import {
   TrendingDown,
   Users,
   GraduationCap,
-  IndianRupee,
   Calendar,
   MoreHorizontal,
   Plus,
@@ -12,10 +11,7 @@ import {
   BookOpen,
   Clock,
   Target,
-  Award,
-  User,
   X,
-  Edit,
   Trash2,
 } from "lucide-react";
 import {
@@ -158,7 +154,7 @@ const TaskDetailPopup = ({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Description
                 </label>
-                <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <p className="text-gray-600 dark:text-gray-400">
                   {selectedTask.description}
                 </p>
               </div>
@@ -169,7 +165,7 @@ const TaskDetailPopup = ({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Due Date & Time
                 </label>
-                <div className="flex items-center text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <div className="flex items-center text-gray-600 dark:text-gray-400">
                   <Clock className="w-4 h-4 mr-2" />
                   {formatTaskDate(selectedTask.dueDate, selectedTask.dueTime)}
                 </div>
@@ -201,7 +197,7 @@ const TaskDetailPopup = ({
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Created
               </label>
-              <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-gray-600 dark:text-gray-400">
                 {new Date(selectedTask.createdAt).toLocaleDateString("en-IN", {
                   year: "numeric",
                   month: "long",
@@ -481,7 +477,7 @@ const Dashboard = () => {
     <div className="stat-card">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
             {title}
           </p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white mt-2">
@@ -520,7 +516,7 @@ const Dashboard = () => {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Student Attendance
         </h3>
-        <button className="text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:text-gray-500">
+        <button className="text-gray-400 hover:text-gray-600 dark:text-gray-400">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </div>
@@ -556,13 +552,13 @@ const Dashboard = () => {
       <div className="flex justify-center mt-4 space-x-6">
         <div className="flex items-center">
           <div className="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
-          <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <span className="text-sm text-gray-600 dark:text-gray-400">
             Present
           </span>
         </div>
         <div className="flex items-center">
           <div className="w-3 h-3 bg-gray-300 rounded-full mr-2"></div>
-          <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <span className="text-sm text-gray-600 dark:text-gray-400">
             Absent
           </span>
         </div>
@@ -648,7 +644,7 @@ const Dashboard = () => {
                     </p>
                   )}
                   {(task.dueDate || task.dueTime) && (
-                    <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                    <div className="flex items-center text-xs text-gray-500 dark:text-gray-400">
                       <Clock className="w-3 h-3 mr-1" />
                       {formatTaskDate(task.dueDate, task.dueTime)}
                     </div>
@@ -706,7 +702,7 @@ const Dashboard = () => {
                   <p className="text-sm font-medium text-gray-900 dark:text-white">
                     {activity.title}
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
                     {activity.time}
                   </p>
                 </div>
@@ -732,7 +728,7 @@ const Dashboard = () => {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Agenda
         </h3>
-        <button className="text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:text-gray-500">
+        <button className="text-gray-400 hover:text-gray-600 dark:text-gray-400">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </div>

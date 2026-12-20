@@ -35,6 +35,31 @@
   html.dark textarea {
     color-scheme: dark;
   }
+
+  /* Consistent dropdown arrow for every <select> (replaces the inconsistent
+     browser-native arrow). Utility classes still control background/border. */
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #ffffff;
+    color: #111827;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2.25rem !important;
+  }
+
+  .dark select {
+    background-color: #374151;
+    color: #f3f4f6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  }
+
+  select:disabled {
+    cursor: not-allowed;
+  }
 }
 
 @layer utilities {
@@ -109,6 +134,368 @@
   html.dark :where(.hover\:bg-gray-200):hover { background-color: #4b5563; }
   html.dark :where(.hover\:text-gray-600):hover,
   html.dark :where(.hover\:text-gray-700):hover { color: #d1d5db; }
+
+  /* --- Colored dark-mode safety net (badges, chips, alerts, links) --- */
+  /* slate */
+  html.dark :where(.bg-slate-50) { background-color: rgba(15, 23, 42, 0.16); }
+  html.dark :where(.bg-slate-100) { background-color: rgba(15, 23, 42, 0.26); }
+  html.dark :where(.bg-slate-200) { background-color: rgba(30, 41, 59, 0.34); }
+  html.dark :where(.bg-slate-300) { background-color: rgba(51, 65, 85, 0.42); }
+  html.dark :where(.hover\:bg-slate-50):hover { background-color: rgba(15, 23, 42, 0.22); }
+  html.dark :where(.hover\:bg-slate-100):hover { background-color: rgba(15, 23, 42, 0.32); }
+  html.dark :where(.hover\:bg-slate-200):hover { background-color: rgba(30, 41, 59, 0.4); }
+  html.dark :where(.text-slate-500),
+  html.dark :where(.text-slate-600) { color: #94a3b8; }
+  html.dark :where(.hover\:text-slate-500):hover,
+  html.dark :where(.hover\:text-slate-600):hover { color: #94a3b8; }
+  html.dark :where(.text-slate-700),
+  html.dark :where(.text-slate-800) { color: #cbd5e1; }
+  html.dark :where(.hover\:text-slate-700):hover,
+  html.dark :where(.hover\:text-slate-800):hover { color: #cbd5e1; }
+  html.dark :where(.text-slate-900) { color: #e2e8f0; }
+  html.dark :where(.border-slate-100),
+  html.dark :where(.border-slate-200) { border-color: #1e293b; }
+  html.dark :where(.border-slate-300) { border-color: #334155; }
+  /* red */
+  html.dark :where(.bg-red-50) { background-color: rgba(127, 29, 29, 0.16); }
+  html.dark :where(.bg-red-100) { background-color: rgba(127, 29, 29, 0.26); }
+  html.dark :where(.bg-red-200) { background-color: rgba(153, 27, 27, 0.34); }
+  html.dark :where(.bg-red-300) { background-color: rgba(185, 28, 28, 0.42); }
+  html.dark :where(.hover\:bg-red-50):hover { background-color: rgba(127, 29, 29, 0.22); }
+  html.dark :where(.hover\:bg-red-100):hover { background-color: rgba(127, 29, 29, 0.32); }
+  html.dark :where(.hover\:bg-red-200):hover { background-color: rgba(153, 27, 27, 0.4); }
+  html.dark :where(.text-red-500),
+  html.dark :where(.text-red-600) { color: #f87171; }
+  html.dark :where(.hover\:text-red-500):hover,
+  html.dark :where(.hover\:text-red-600):hover { color: #f87171; }
+  html.dark :where(.text-red-700),
+  html.dark :where(.text-red-800) { color: #fca5a5; }
+  html.dark :where(.hover\:text-red-700):hover,
+  html.dark :where(.hover\:text-red-800):hover { color: #fca5a5; }
+  html.dark :where(.text-red-900) { color: #fecaca; }
+  html.dark :where(.border-red-100),
+  html.dark :where(.border-red-200) { border-color: #991b1b; }
+  html.dark :where(.border-red-300) { border-color: #b91c1c; }
+  /* orange */
+  html.dark :where(.bg-orange-50) { background-color: rgba(124, 45, 18, 0.16); }
+  html.dark :where(.bg-orange-100) { background-color: rgba(124, 45, 18, 0.26); }
+  html.dark :where(.bg-orange-200) { background-color: rgba(154, 52, 18, 0.34); }
+  html.dark :where(.bg-orange-300) { background-color: rgba(194, 65, 12, 0.42); }
+  html.dark :where(.hover\:bg-orange-50):hover { background-color: rgba(124, 45, 18, 0.22); }
+  html.dark :where(.hover\:bg-orange-100):hover { background-color: rgba(124, 45, 18, 0.32); }
+  html.dark :where(.hover\:bg-orange-200):hover { background-color: rgba(154, 52, 18, 0.4); }
+  html.dark :where(.text-orange-500),
+  html.dark :where(.text-orange-600) { color: #fb923c; }
+  html.dark :where(.hover\:text-orange-500):hover,
+  html.dark :where(.hover\:text-orange-600):hover { color: #fb923c; }
+  html.dark :where(.text-orange-700),
+  html.dark :where(.text-orange-800) { color: #fdba74; }
+  html.dark :where(.hover\:text-orange-700):hover,
+  html.dark :where(.hover\:text-orange-800):hover { color: #fdba74; }
+  html.dark :where(.text-orange-900) { color: #fed7aa; }
+  html.dark :where(.border-orange-100),
+  html.dark :where(.border-orange-200) { border-color: #9a3412; }
+  html.dark :where(.border-orange-300) { border-color: #c2410c; }
+  /* amber */
+  html.dark :where(.bg-amber-50) { background-color: rgba(120, 53, 15, 0.16); }
+  html.dark :where(.bg-amber-100) { background-color: rgba(120, 53, 15, 0.26); }
+  html.dark :where(.bg-amber-200) { background-color: rgba(146, 64, 14, 0.34); }
+  html.dark :where(.bg-amber-300) { background-color: rgba(180, 83, 9, 0.42); }
+  html.dark :where(.hover\:bg-amber-50):hover { background-color: rgba(120, 53, 15, 0.22); }
+  html.dark :where(.hover\:bg-amber-100):hover { background-color: rgba(120, 53, 15, 0.32); }
+  html.dark :where(.hover\:bg-amber-200):hover { background-color: rgba(146, 64, 14, 0.4); }
+  html.dark :where(.text-amber-500),
+  html.dark :where(.text-amber-600) { color: #fbbf24; }
+  html.dark :where(.hover\:text-amber-500):hover,
+  html.dark :where(.hover\:text-amber-600):hover { color: #fbbf24; }
+  html.dark :where(.text-amber-700),
+  html.dark :where(.text-amber-800) { color: #fcd34d; }
+  html.dark :where(.hover\:text-amber-700):hover,
+  html.dark :where(.hover\:text-amber-800):hover { color: #fcd34d; }
+  html.dark :where(.text-amber-900) { color: #fde68a; }
+  html.dark :where(.border-amber-100),
+  html.dark :where(.border-amber-200) { border-color: #92400e; }
+  html.dark :where(.border-amber-300) { border-color: #b45309; }
+  /* yellow */
+  html.dark :where(.bg-yellow-50) { background-color: rgba(113, 63, 18, 0.16); }
+  html.dark :where(.bg-yellow-100) { background-color: rgba(113, 63, 18, 0.26); }
+  html.dark :where(.bg-yellow-200) { background-color: rgba(133, 77, 14, 0.34); }
+  html.dark :where(.bg-yellow-300) { background-color: rgba(161, 98, 7, 0.42); }
+  html.dark :where(.hover\:bg-yellow-50):hover { background-color: rgba(113, 63, 18, 0.22); }
+  html.dark :where(.hover\:bg-yellow-100):hover { background-color: rgba(113, 63, 18, 0.32); }
+  html.dark :where(.hover\:bg-yellow-200):hover { background-color: rgba(133, 77, 14, 0.4); }
+  html.dark :where(.text-yellow-500),
+  html.dark :where(.text-yellow-600) { color: #facc15; }
+  html.dark :where(.hover\:text-yellow-500):hover,
+  html.dark :where(.hover\:text-yellow-600):hover { color: #facc15; }
+  html.dark :where(.text-yellow-700),
+  html.dark :where(.text-yellow-800) { color: #fde047; }
+  html.dark :where(.hover\:text-yellow-700):hover,
+  html.dark :where(.hover\:text-yellow-800):hover { color: #fde047; }
+  html.dark :where(.text-yellow-900) { color: #fef08a; }
+  html.dark :where(.border-yellow-100),
+  html.dark :where(.border-yellow-200) { border-color: #854d0e; }
+  html.dark :where(.border-yellow-300) { border-color: #a16207; }
+  /* lime */
+  html.dark :where(.bg-lime-50) { background-color: rgba(54, 83, 20, 0.16); }
+  html.dark :where(.bg-lime-100) { background-color: rgba(54, 83, 20, 0.26); }
+  html.dark :where(.bg-lime-200) { background-color: rgba(63, 98, 18, 0.34); }
+  html.dark :where(.bg-lime-300) { background-color: rgba(77, 124, 15, 0.42); }
+  html.dark :where(.hover\:bg-lime-50):hover { background-color: rgba(54, 83, 20, 0.22); }
+  html.dark :where(.hover\:bg-lime-100):hover { background-color: rgba(54, 83, 20, 0.32); }
+  html.dark :where(.hover\:bg-lime-200):hover { background-color: rgba(63, 98, 18, 0.4); }
+  html.dark :where(.text-lime-500),
+  html.dark :where(.text-lime-600) { color: #a3e635; }
+  html.dark :where(.hover\:text-lime-500):hover,
+  html.dark :where(.hover\:text-lime-600):hover { color: #a3e635; }
+  html.dark :where(.text-lime-700),
+  html.dark :where(.text-lime-800) { color: #bef264; }
+  html.dark :where(.hover\:text-lime-700):hover,
+  html.dark :where(.hover\:text-lime-800):hover { color: #bef264; }
+  html.dark :where(.text-lime-900) { color: #d9f99d; }
+  html.dark :where(.border-lime-100),
+  html.dark :where(.border-lime-200) { border-color: #3f6212; }
+  html.dark :where(.border-lime-300) { border-color: #4d7c0f; }
+  /* green */
+  html.dark :where(.bg-green-50) { background-color: rgba(20, 83, 45, 0.16); }
+  html.dark :where(.bg-green-100) { background-color: rgba(20, 83, 45, 0.26); }
+  html.dark :where(.bg-green-200) { background-color: rgba(22, 101, 52, 0.34); }
+  html.dark :where(.bg-green-300) { background-color: rgba(21, 128, 61, 0.42); }
+  html.dark :where(.hover\:bg-green-50):hover { background-color: rgba(20, 83, 45, 0.22); }
+  html.dark :where(.hover\:bg-green-100):hover { background-color: rgba(20, 83, 45, 0.32); }
+  html.dark :where(.hover\:bg-green-200):hover { background-color: rgba(22, 101, 52, 0.4); }
+  html.dark :where(.text-green-500),
+  html.dark :where(.text-green-600) { color: #4ade80; }
+  html.dark :where(.hover\:text-green-500):hover,
+  html.dark :where(.hover\:text-green-600):hover { color: #4ade80; }
+  html.dark :where(.text-green-700),
+  html.dark :where(.text-green-800) { color: #86efac; }
+  html.dark :where(.hover\:text-green-700):hover,
+  html.dark :where(.hover\:text-green-800):hover { color: #86efac; }
+  html.dark :where(.text-green-900) { color: #bbf7d0; }
+  html.dark :where(.border-green-100),
+  html.dark :where(.border-green-200) { border-color: #166534; }
+  html.dark :where(.border-green-300) { border-color: #15803d; }
+  /* emerald */
+  html.dark :where(.bg-emerald-50) { background-color: rgba(6, 78, 59, 0.16); }
+  html.dark :where(.bg-emerald-100) { background-color: rgba(6, 78, 59, 0.26); }
+  html.dark :where(.bg-emerald-200) { background-color: rgba(6, 95, 70, 0.34); }
+  html.dark :where(.bg-emerald-300) { background-color: rgba(4, 120, 87, 0.42); }
+  html.dark :where(.hover\:bg-emerald-50):hover { background-color: rgba(6, 78, 59, 0.22); }
+  html.dark :where(.hover\:bg-emerald-100):hover { background-color: rgba(6, 78, 59, 0.32); }
+  html.dark :where(.hover\:bg-emerald-200):hover { background-color: rgba(6, 95, 70, 0.4); }
+  html.dark :where(.text-emerald-500),
+  html.dark :where(.text-emerald-600) { color: #34d399; }
+  html.dark :where(.hover\:text-emerald-500):hover,
+  html.dark :where(.hover\:text-emerald-600):hover { color: #34d399; }
+  html.dark :where(.text-emerald-700),
+  html.dark :where(.text-emerald-800) { color: #6ee7b7; }
+  html.dark :where(.hover\:text-emerald-700):hover,
+  html.dark :where(.hover\:text-emerald-800):hover { color: #6ee7b7; }
+  html.dark :where(.text-emerald-900) { color: #a7f3d0; }
+  html.dark :where(.border-emerald-100),
+  html.dark :where(.border-emerald-200) { border-color: #065f46; }
+  html.dark :where(.border-emerald-300) { border-color: #047857; }
+  /* teal */
+  html.dark :where(.bg-teal-50) { background-color: rgba(19, 78, 74, 0.16); }
+  html.dark :where(.bg-teal-100) { background-color: rgba(19, 78, 74, 0.26); }
+  html.dark :where(.bg-teal-200) { background-color: rgba(17, 94, 89, 0.34); }
+  html.dark :where(.bg-teal-300) { background-color: rgba(15, 118, 110, 0.42); }
+  html.dark :where(.hover\:bg-teal-50):hover { background-color: rgba(19, 78, 74, 0.22); }
+  html.dark :where(.hover\:bg-teal-100):hover { background-color: rgba(19, 78, 74, 0.32); }
+  html.dark :where(.hover\:bg-teal-200):hover { background-color: rgba(17, 94, 89, 0.4); }
+  html.dark :where(.text-teal-500),
+  html.dark :where(.text-teal-600) { color: #2dd4bf; }
+  html.dark :where(.hover\:text-teal-500):hover,
+  html.dark :where(.hover\:text-teal-600):hover { color: #2dd4bf; }
+  html.dark :where(.text-teal-700),
+  html.dark :where(.text-teal-800) { color: #5eead4; }
+  html.dark :where(.hover\:text-teal-700):hover,
+  html.dark :where(.hover\:text-teal-800):hover { color: #5eead4; }
+  html.dark :where(.text-teal-900) { color: #99f6e4; }
+  html.dark :where(.border-teal-100),
+  html.dark :where(.border-teal-200) { border-color: #115e59; }
+  html.dark :where(.border-teal-300) { border-color: #0f766e; }
+  /* cyan */
+  html.dark :where(.bg-cyan-50) { background-color: rgba(22, 78, 99, 0.16); }
+  html.dark :where(.bg-cyan-100) { background-color: rgba(22, 78, 99, 0.26); }
+  html.dark :where(.bg-cyan-200) { background-color: rgba(21, 94, 117, 0.34); }
+  html.dark :where(.bg-cyan-300) { background-color: rgba(14, 116, 144, 0.42); }
+  html.dark :where(.hover\:bg-cyan-50):hover { background-color: rgba(22, 78, 99, 0.22); }
+  html.dark :where(.hover\:bg-cyan-100):hover { background-color: rgba(22, 78, 99, 0.32); }
+  html.dark :where(.hover\:bg-cyan-200):hover { background-color: rgba(21, 94, 117, 0.4); }
+  html.dark :where(.text-cyan-500),
+  html.dark :where(.text-cyan-600) { color: #22d3ee; }
+  html.dark :where(.hover\:text-cyan-500):hover,
+  html.dark :where(.hover\:text-cyan-600):hover { color: #22d3ee; }
+  html.dark :where(.text-cyan-700),
+  html.dark :where(.text-cyan-800) { color: #67e8f9; }
+  html.dark :where(.hover\:text-cyan-700):hover,
+  html.dark :where(.hover\:text-cyan-800):hover { color: #67e8f9; }
+  html.dark :where(.text-cyan-900) { color: #a5f3fc; }
+  html.dark :where(.border-cyan-100),
+  html.dark :where(.border-cyan-200) { border-color: #155e75; }
+  html.dark :where(.border-cyan-300) { border-color: #0e7490; }
+  /* sky */
+  html.dark :where(.bg-sky-50) { background-color: rgba(12, 74, 110, 0.16); }
+  html.dark :where(.bg-sky-100) { background-color: rgba(12, 74, 110, 0.26); }
+  html.dark :where(.bg-sky-200) { background-color: rgba(7, 89, 133, 0.34); }
+  html.dark :where(.bg-sky-300) { background-color: rgba(3, 105, 161, 0.42); }
+  html.dark :where(.hover\:bg-sky-50):hover { background-color: rgba(12, 74, 110, 0.22); }
+  html.dark :where(.hover\:bg-sky-100):hover { background-color: rgba(12, 74, 110, 0.32); }
+  html.dark :where(.hover\:bg-sky-200):hover { background-color: rgba(7, 89, 133, 0.4); }
+  html.dark :where(.text-sky-500),
+  html.dark :where(.text-sky-600) { color: #38bdf8; }
+  html.dark :where(.hover\:text-sky-500):hover,
+  html.dark :where(.hover\:text-sky-600):hover { color: #38bdf8; }
+  html.dark :where(.text-sky-700),
+  html.dark :where(.text-sky-800) { color: #7dd3fc; }
+  html.dark :where(.hover\:text-sky-700):hover,
+  html.dark :where(.hover\:text-sky-800):hover { color: #7dd3fc; }
+  html.dark :where(.text-sky-900) { color: #bae6fd; }
+  html.dark :where(.border-sky-100),
+  html.dark :where(.border-sky-200) { border-color: #075985; }
+  html.dark :where(.border-sky-300) { border-color: #0369a1; }
+  /* blue */
+  html.dark :where(.bg-blue-50) { background-color: rgba(30, 58, 138, 0.16); }
+  html.dark :where(.bg-blue-100) { background-color: rgba(30, 58, 138, 0.26); }
+  html.dark :where(.bg-blue-200) { background-color: rgba(30, 64, 175, 0.34); }
+  html.dark :where(.bg-blue-300) { background-color: rgba(29, 78, 216, 0.42); }
+  html.dark :where(.hover\:bg-blue-50):hover { background-color: rgba(30, 58, 138, 0.22); }
+  html.dark :where(.hover\:bg-blue-100):hover { background-color: rgba(30, 58, 138, 0.32); }
+  html.dark :where(.hover\:bg-blue-200):hover { background-color: rgba(30, 64, 175, 0.4); }
+  html.dark :where(.text-blue-500),
+  html.dark :where(.text-blue-600) { color: #60a5fa; }
+  html.dark :where(.hover\:text-blue-500):hover,
+  html.dark :where(.hover\:text-blue-600):hover { color: #60a5fa; }
+  html.dark :where(.text-blue-700),
+  html.dark :where(.text-blue-800) { color: #93c5fd; }
+  html.dark :where(.hover\:text-blue-700):hover,
+  html.dark :where(.hover\:text-blue-800):hover { color: #93c5fd; }
+  html.dark :where(.text-blue-900) { color: #bfdbfe; }
+  html.dark :where(.border-blue-100),
+  html.dark :where(.border-blue-200) { border-color: #1e40af; }
+  html.dark :where(.border-blue-300) { border-color: #1d4ed8; }
+  /* indigo */
+  html.dark :where(.bg-indigo-50) { background-color: rgba(49, 46, 129, 0.16); }
+  html.dark :where(.bg-indigo-100) { background-color: rgba(49, 46, 129, 0.26); }
+  html.dark :where(.bg-indigo-200) { background-color: rgba(55, 48, 163, 0.34); }
+  html.dark :where(.bg-indigo-300) { background-color: rgba(67, 56, 202, 0.42); }
+  html.dark :where(.hover\:bg-indigo-50):hover { background-color: rgba(49, 46, 129, 0.22); }
+  html.dark :where(.hover\:bg-indigo-100):hover { background-color: rgba(49, 46, 129, 0.32); }
+  html.dark :where(.hover\:bg-indigo-200):hover { background-color: rgba(55, 48, 163, 0.4); }
+  html.dark :where(.text-indigo-500),
+  html.dark :where(.text-indigo-600) { color: #818cf8; }
+  html.dark :where(.hover\:text-indigo-500):hover,
+  html.dark :where(.hover\:text-indigo-600):hover { color: #818cf8; }
+  html.dark :where(.text-indigo-700),
+  html.dark :where(.text-indigo-800) { color: #a5b4fc; }
+  html.dark :where(.hover\:text-indigo-700):hover,
+  html.dark :where(.hover\:text-indigo-800):hover { color: #a5b4fc; }
+  html.dark :where(.text-indigo-900) { color: #c7d2fe; }
+  html.dark :where(.border-indigo-100),
+  html.dark :where(.border-indigo-200) { border-color: #3730a3; }
+  html.dark :where(.border-indigo-300) { border-color: #4338ca; }
+  /* violet */
+  html.dark :where(.bg-violet-50) { background-color: rgba(76, 29, 149, 0.16); }
+  html.dark :where(.bg-violet-100) { background-color: rgba(76, 29, 149, 0.26); }
+  html.dark :where(.bg-violet-200) { background-color: rgba(91, 33, 182, 0.34); }
+  html.dark :where(.bg-violet-300) { background-color: rgba(109, 40, 217, 0.42); }
+  html.dark :where(.hover\:bg-violet-50):hover { background-color: rgba(76, 29, 149, 0.22); }
+  html.dark :where(.hover\:bg-violet-100):hover { background-color: rgba(76, 29, 149, 0.32); }
+  html.dark :where(.hover\:bg-violet-200):hover { background-color: rgba(91, 33, 182, 0.4); }
+  html.dark :where(.text-violet-500),
+  html.dark :where(.text-violet-600) { color: #a78bfa; }
+  html.dark :where(.hover\:text-violet-500):hover,
+  html.dark :where(.hover\:text-violet-600):hover { color: #a78bfa; }
+  html.dark :where(.text-violet-700),
+  html.dark :where(.text-violet-800) { color: #c4b5fd; }
+  html.dark :where(.hover\:text-violet-700):hover,
+  html.dark :where(.hover\:text-violet-800):hover { color: #c4b5fd; }
+  html.dark :where(.text-violet-900) { color: #ddd6fe; }
+  html.dark :where(.border-violet-100),
+  html.dark :where(.border-violet-200) { border-color: #5b21b6; }
+  html.dark :where(.border-violet-300) { border-color: #6d28d9; }
+  /* purple */
+  html.dark :where(.bg-purple-50) { background-color: rgba(88, 28, 135, 0.16); }
+  html.dark :where(.bg-purple-100) { background-color: rgba(88, 28, 135, 0.26); }
+  html.dark :where(.bg-purple-200) { background-color: rgba(107, 33, 168, 0.34); }
+  html.dark :where(.bg-purple-300) { background-color: rgba(124, 58, 237, 0.42); }
+  html.dark :where(.hover\:bg-purple-50):hover { background-color: rgba(88, 28, 135, 0.22); }
+  html.dark :where(.hover\:bg-purple-100):hover { background-color: rgba(88, 28, 135, 0.32); }
+  html.dark :where(.hover\:bg-purple-200):hover { background-color: rgba(107, 33, 168, 0.4); }
+  html.dark :where(.text-purple-500),
+  html.dark :where(.text-purple-600) { color: #c084fc; }
+  html.dark :where(.hover\:text-purple-500):hover,
+  html.dark :where(.hover\:text-purple-600):hover { color: #c084fc; }
+  html.dark :where(.text-purple-700),
+  html.dark :where(.text-purple-800) { color: #d8b4fe; }
+  html.dark :where(.hover\:text-purple-700):hover,
+  html.dark :where(.hover\:text-purple-800):hover { color: #d8b4fe; }
+  html.dark :where(.text-purple-900) { color: #e9d5ff; }
+  html.dark :where(.border-purple-100),
+  html.dark :where(.border-purple-200) { border-color: #6b21a8; }
+  html.dark :where(.border-purple-300) { border-color: #7c3aed; }
+  /* fuchsia */
+  html.dark :where(.bg-fuchsia-50) { background-color: rgba(112, 26, 117, 0.16); }
+  html.dark :where(.bg-fuchsia-100) { background-color: rgba(112, 26, 117, 0.26); }
+  html.dark :where(.bg-fuchsia-200) { background-color: rgba(134, 25, 143, 0.34); }
+  html.dark :where(.bg-fuchsia-300) { background-color: rgba(162, 28, 175, 0.42); }
+  html.dark :where(.hover\:bg-fuchsia-50):hover { background-color: rgba(112, 26, 117, 0.22); }
+  html.dark :where(.hover\:bg-fuchsia-100):hover { background-color: rgba(112, 26, 117, 0.32); }
+  html.dark :where(.hover\:bg-fuchsia-200):hover { background-color: rgba(134, 25, 143, 0.4); }
+  html.dark :where(.text-fuchsia-500),
+  html.dark :where(.text-fuchsia-600) { color: #e879f9; }
+  html.dark :where(.hover\:text-fuchsia-500):hover,
+  html.dark :where(.hover\:text-fuchsia-600):hover { color: #e879f9; }
+  html.dark :where(.text-fuchsia-700),
+  html.dark :where(.text-fuchsia-800) { color: #f0abfc; }
+  html.dark :where(.hover\:text-fuchsia-700):hover,
+  html.dark :where(.hover\:text-fuchsia-800):hover { color: #f0abfc; }
+  html.dark :where(.text-fuchsia-900) { color: #f5d0fe; }
+  html.dark :where(.border-fuchsia-100),
+  html.dark :where(.border-fuchsia-200) { border-color: #86198f; }
+  html.dark :where(.border-fuchsia-300) { border-color: #a21caf; }
+  /* pink */
+  html.dark :where(.bg-pink-50) { background-color: rgba(131, 24, 67, 0.16); }
+  html.dark :where(.bg-pink-100) { background-color: rgba(131, 24, 67, 0.26); }
+  html.dark :where(.bg-pink-200) { background-color: rgba(157, 23, 77, 0.34); }
+  html.dark :where(.bg-pink-300) { background-color: rgba(190, 24, 93, 0.42); }
+  html.dark :where(.hover\:bg-pink-50):hover { background-color: rgba(131, 24, 67, 0.22); }
+  html.dark :where(.hover\:bg-pink-100):hover { background-color: rgba(131, 24, 67, 0.32); }
+  html.dark :where(.hover\:bg-pink-200):hover { background-color: rgba(157, 23, 77, 0.4); }
+  html.dark :where(.text-pink-500),
+  html.dark :where(.text-pink-600) { color: #f472b6; }
+  html.dark :where(.hover\:text-pink-500):hover,
+  html.dark :where(.hover\:text-pink-600):hover { color: #f472b6; }
+  html.dark :where(.text-pink-700),
+  html.dark :where(.text-pink-800) { color: #f9a8d4; }
+  html.dark :where(.hover\:text-pink-700):hover,
+  html.dark :where(.hover\:text-pink-800):hover { color: #f9a8d4; }
+  html.dark :where(.text-pink-900) { color: #fbcfe8; }
+  html.dark :where(.border-pink-100),
+  html.dark :where(.border-pink-200) { border-color: #9d174d; }
+  html.dark :where(.border-pink-300) { border-color: #be185d; }
+  /* rose */
+  html.dark :where(.bg-rose-50) { background-color: rgba(136, 19, 55, 0.16); }
+  html.dark :where(.bg-rose-100) { background-color: rgba(136, 19, 55, 0.26); }
+  html.dark :where(.bg-rose-200) { background-color: rgba(159, 18, 57, 0.34); }
+  html.dark :where(.bg-rose-300) { background-color: rgba(190, 18, 60, 0.42); }
+  html.dark :where(.hover\:bg-rose-50):hover { background-color: rgba(136, 19, 55, 0.22); }
+  html.dark :where(.hover\:bg-rose-100):hover { background-color: rgba(136, 19, 55, 0.32); }
+  html.dark :where(.hover\:bg-rose-200):hover { background-color: rgba(159, 18, 57, 0.4); }
+  html.dark :where(.text-rose-500),
+  html.dark :where(.text-rose-600) { color: #fb7185; }
+  html.dark :where(.hover\:text-rose-500):hover,
+  html.dark :where(.hover\:text-rose-600):hover { color: #fb7185; }
+  html.dark :where(.text-rose-700),
+  html.dark :where(.text-rose-800) { color: #fda4af; }
+  html.dark :where(.hover\:text-rose-700):hover,
+  html.dark :where(.hover\:text-rose-800):hover { color: #fda4af; }
+  html.dark :where(.text-rose-900) { color: #fecdd3; }
+  html.dark :where(.border-rose-100),
+  html.dark :where(.border-rose-200) { border-color: #9f1239; }
+  html.dark :where(.border-rose-300) { border-color: #be123c; }
 }
 
 @layer components {

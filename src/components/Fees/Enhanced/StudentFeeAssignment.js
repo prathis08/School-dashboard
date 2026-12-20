@@ -123,7 +123,7 @@ const StudentFeeAssignment = () => {
                   <h3 className="font-semibold text-gray-900 dark:text-white">
                     {student.firstName} {student.lastName}
                   </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {student.studentId}
                   </p>
                 </div>
@@ -132,7 +132,7 @@ const StudentFeeAssignment = () => {
 
             <div className="space-y-1 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <span className="text-gray-600 dark:text-gray-400">
                   Grade:
                 </span>
                 <span className="font-medium text-gray-900 dark:text-white">
@@ -140,7 +140,7 @@ const StudentFeeAssignment = () => {
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <span className="text-gray-600 dark:text-gray-400">
                   Section:
                 </span>
                 <span className="font-medium text-gray-900 dark:text-white">

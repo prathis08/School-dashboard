@@ -146,7 +146,7 @@ const ViewSchedules = () => {
                 {/* Schedule Details */}
                 {expandedSchedule === schedule.scheduleId && (
                   <div className="border-t border-gray-200 p-6 bg-gray-50">
-                    <h4 className="text-md font-semibold text-gray-900 mb-4">
+                    <h4 className="text-base font-semibold text-gray-900 mb-4">
                       Installments
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

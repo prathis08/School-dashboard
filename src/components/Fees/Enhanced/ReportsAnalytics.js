@@ -229,7 +229,7 @@ const ReportsAnalytics = ({ isDashboard = false }) => {
           ) : overdueData.length === 0 ? (
             <div className="text-center py-12">
               <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-3" />
-              <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-gray-600 dark:text-gray-400">
                 No overdue installments!
               </p>
             </div>
@@ -264,10 +264,10 @@ const ReportsAnalytics = ({ isDashboard = false }) => {
                       <td className="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">
                         {item.studentName}
                       </td>
-                      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
                         {item.installmentName}
                       </td>
-                      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
                         {formatDate(item.dueDate)}
                       </td>
                       <td className="px-4 py-3 text-sm font-semibold text-red-600">
@@ -335,7 +335,7 @@ const ReportsAnalytics = ({ isDashboard = false }) => {
               <p className="text-sm font-medium text-gray-900 dark:text-white">
                 Payment recorded for John Doe
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 2 hours ago • ₹25,000
               </p>
             </div>
@@ -346,7 +346,7 @@ const ReportsAnalytics = ({ isDashboard = false }) => {
               <p className="text-sm font-medium text-gray-900 dark:text-white">
                 New quarterly schedule created
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 5 hours ago • Class 10A
               </p>
             </div>
@@ -357,7 +357,7 @@ const ReportsAnalytics = ({ isDashboard = false }) => {
               <p className="text-sm font-medium text-gray-900 dark:text-white">
                 Installment overdue reminder sent
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 1 day ago • 15 students
               </p>
             </div>

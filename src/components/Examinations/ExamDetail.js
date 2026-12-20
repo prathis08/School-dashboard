@@ -137,7 +137,7 @@ const ExamDetail = () => {
     return <EmptyState icon={Icons.AlertCircle} title="Exam not found" />;
 
   return (
-    <div className="p-6 space-y-6 w-full">
+    <div className="space-y-6 w-full">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-center">
           <button
@@ -288,7 +288,7 @@ const ExamDetail = () => {
                                   type="number"
                                   min="0"
                                   max={activeSubject.maxMarks}
-                                  value={isAbsent ? "" : e.marksObtained}
+                                  value={isAbsent ? "" : (e.marksObtained ?? "")}
                                   disabled={isAbsent}
                                   onChange={(ev) =>
                                     updateEntry(stu.studentId, {

@@ -280,14 +280,14 @@ const Subjects = () => {
 
       <div className="space-y-3">
         <div className="flex items-center justify-between text-sm">
-          <div className="flex items-center text-gray-600 dark:text-gray-400 dark:text-gray-500">
-            <Icons.Users className="w-4 h-4 text-gray-500 dark:text-gray-400 dark:text-gray-500" />
+          <div className="flex items-center text-gray-600 dark:text-gray-400">
+            <Icons.Users className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             <span className="ml-1">
               Teachers: {subject.teachers ? subject.teachers.length : 0}
             </span>
           </div>
-          <div className="flex items-center text-gray-600 dark:text-gray-400 dark:text-gray-500">
-            <Icons.BookOpen className="w-4 h-4 text-gray-500 dark:text-gray-400 dark:text-gray-500" />
+          <div className="flex items-center text-gray-600 dark:text-gray-400">
+            <Icons.BookOpen className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             <span className="ml-1">Credits: {subject.credits}</span>
           </div>
         </div>
@@ -514,7 +514,7 @@ const Subjects = () => {
           <Icon className="w-6 h-6" />
         </div>
         <div className="ml-4">
-          <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             {title}
           </p>
           <p className="text-xl font-semibold text-gray-900 dark:text-white">
@@ -539,14 +539,14 @@ const Subjects = () => {
   ).size;
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
             Subjects
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-gray-600 dark:text-gray-400">
             Manage school subjects and assignments
           </p>
         </div>
@@ -616,7 +616,7 @@ const Subjects = () => {
             >
               {departments.map((dept) => (
                 <option key={dept} value={dept}>
-                  {dept}
+                  {dept === "All" ? "All departments" : dept}
                 </option>
               ))}
             </select>
@@ -627,7 +627,7 @@ const Subjects = () => {
       {/* Subjects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredSubjects.map((subject) => (
-          <SubjectCard key={subject.subject_id} subject={subject} />
+          <SubjectCard key={subject.subjectId || subject.subject_id} subject={subject} />
         ))}
       </div>
 

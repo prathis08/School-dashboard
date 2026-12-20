@@ -263,7 +263,7 @@ const SubjectDetail = () => {
   );
 
   return (
-    <div className="p-6">
+    <div className="w-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center">
@@ -320,7 +320,7 @@ const SubjectDetail = () => {
               <Icons.BookOpen className="w-6 h-6 text-blue-600" />
             </div>
             <div className="ml-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Credits
               </p>
               <p className="text-xl font-semibold text-gray-900 dark:text-white">
@@ -335,7 +335,7 @@ const SubjectDetail = () => {
               <Icons.Users className="w-6 h-6 text-green-600" />
             </div>
             <div className="ml-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Teachers
               </p>
               <p className="text-xl font-semibold text-gray-900 dark:text-white">
@@ -350,7 +350,7 @@ const SubjectDetail = () => {
               <Icons.Building2 className="w-6 h-6 text-purple-600" />
             </div>
             <div className="ml-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Department
               </p>
               <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -375,7 +375,7 @@ const SubjectDetail = () => {
               )}
             </div>
             <div className="ml-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Status
               </p>
               <p className="text-sm font-semibold text-gray-900 dark:text-white">

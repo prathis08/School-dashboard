@@ -191,7 +191,7 @@ const Teachers = () => {
               <h3 className="font-semibold text-gray-900 dark:text-white">
                 {teacher.name}
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 {teacher.department}
               </p>
             </div>
@@ -208,19 +208,19 @@ const Teachers = () => {
         <div className="space-y-2 mb-4">
           <div className="flex items-center space-x-2">
             <Icons.Mail className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-            <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <span className="text-sm text-gray-600 dark:text-gray-400">
               {teacher.email}
             </span>
           </div>
           <div className="flex items-center space-x-2">
             <Icons.Phone className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-            <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <span className="text-sm text-gray-600 dark:text-gray-400">
               {teacher.phone}
             </span>
           </div>
           <div className="flex items-center space-x-2">
             <Icons.BookOpen className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-            <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <span className="text-sm text-gray-600 dark:text-gray-400">
               {teacher.subject}
             </span>
           </div>
@@ -231,7 +231,7 @@ const Teachers = () => {
             <p className="text-sm font-semibold text-gray-900 dark:text-white">
               {teacher.classes}
             </p>
-            <p className="text-xs text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-xs text-gray-600 dark:text-gray-400">
               Classes
             </p>
           </div>
@@ -239,7 +239,7 @@ const Teachers = () => {
             <p className="text-sm font-semibold text-gray-900 dark:text-white">
               {teacher.students}
             </p>
-            <p className="text-xs text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-xs text-gray-600 dark:text-gray-400">
               Students
             </p>
           </div>
@@ -247,7 +247,7 @@ const Teachers = () => {
             <p className="text-sm font-semibold text-gray-900 dark:text-white">
               {teacher.experience} yrs
             </p>
-            <p className="text-xs text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-xs text-gray-600 dark:text-gray-400">
               Experience
             </p>
           </div>
@@ -275,7 +275,7 @@ const Teachers = () => {
     <div className="stat-card">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
             {title}
           </p>
           <p className="text-2xl font-bold text-gray-900 mt-2">{value}</p>
@@ -412,7 +412,7 @@ const Teachers = () => {
           <h3 className="text-lg font-medium text-gray-900 mb-2">
             No teachers found
           </h3>
-          <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-gray-600 dark:text-gray-400">
             Try adjusting your search or filter criteria
           </p>
         </div>

@@ -136,12 +136,12 @@ const PaymentRecording = () => {
                   <h3 className="font-semibold text-gray-900 dark:text-white">
                     {student.firstName} {student.lastName}
                   </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {student.studentId}
                   </p>
                 </div>
               </div>
-              <div className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <div className="text-sm text-gray-600 dark:text-gray-400">
                 {student.gradeName} - Section {student.section}
               </div>
             </div>
@@ -157,7 +157,7 @@ const PaymentRecording = () => {
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                 {selectedStudent.firstName} {selectedStudent.lastName}
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 {selectedStudent.studentId}
               </p>
             </div>
@@ -177,7 +177,7 @@ const PaymentRecording = () => {
             {installments.length === 0 ? (
               <div className="text-center py-12">
                 <CreditCard className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <p className="text-gray-600 dark:text-gray-400">
                   No installments found for this student
                 </p>
               </div>
@@ -214,11 +214,11 @@ const PaymentRecording = () => {
                             )}
                           </div>
                           <div className="space-y-1 text-sm">
-                            <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                            <p className="text-gray-600 dark:text-gray-400">
                               Due:{" "}
                               {formatDate(installment.dueDate)}
                             </p>
-                            <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                            <p className="text-gray-600 dark:text-gray-400">
                               Amount: ₹{installment.amount?.toLocaleString()}
                             </p>
                             {installment.paidAmount > 0 && (

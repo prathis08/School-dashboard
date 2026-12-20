@@ -213,7 +213,7 @@ const Students = () => {
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
               {student.name}
             </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               Roll: {student.rollNumber || "Not assigned"}
             </p>
           </div>
@@ -228,7 +228,7 @@ const Students = () => {
           </span>
           <div className="relative">
             <button
-              className="text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:text-gray-500"
+              className="text-gray-400 hover:text-gray-600 dark:text-gray-400"
               onClick={(e) => {
                 e.stopPropagation();
                 setOpenMenuId(
@@ -271,7 +271,7 @@ const Students = () => {
       </div>
 
       <div className="space-y-3">
-        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
           <Icons.GraduationCap className="w-4 h-4 mr-2" />
           <span
             className={`px-2 py-1 text-xs font-medium rounded-full ${getGradeColor(
@@ -282,18 +282,18 @@ const Students = () => {
           </span>
         </div>
 
-        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
           <Icons.Users className="w-4 h-4 mr-2" />
           Father's Name:{" "}
           {student.parentDetails?.father?.name || student.fatherName || "N/A"}
         </div>
 
-        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
           <Icons.Phone className="w-4 h-4 mr-2" />
           Father's Mobile: {student.parentDetails?.father?.phone || "N/A"}
         </div>
 
-        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
           <Icons.Calendar className="w-4 h-4 mr-2" />
           Admitted {formatDate(student.admissionDate)}
         </div>
@@ -305,7 +305,7 @@ const Students = () => {
     <div className="stat-card">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
             {title}
           </p>
           <p className="text-2xl font-bold text-gray-900 mt-2">{value}</p>

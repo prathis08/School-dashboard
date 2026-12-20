@@ -111,7 +111,7 @@ const FileUpload = ({ label, name, accept, onChange, file, onRemove }) => (
     <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
       {file ? (
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <span className="text-sm text-gray-600 dark:text-gray-400">
             {file.name}
           </span>
           <button
@@ -125,7 +125,7 @@ const FileUpload = ({ label, name, accept, onChange, file, onRemove }) => (
       ) : (
         <div>
           <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-          <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             Click to upload or drag and drop
           </p>
           <input
@@ -382,7 +382,7 @@ const EditStudent = () => {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-gray-600 dark:text-gray-400">
             Loading student details...
           </p>
         </div>
@@ -985,7 +985,7 @@ const EditStudent = () => {
 
           {/* Other Documents */}
           <div className="mt-6">
-            <h3 className="text-md font-medium text-gray-900 mb-4">
+            <h3 className="text-base font-medium text-gray-900 mb-4">
               Other Documents
             </h3>
             <div className="space-y-4">
@@ -994,7 +994,7 @@ const EditStudent = () => {
                   key={index}
                   className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
                 >
-                  <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
                     {doc.name}
                   </span>
                   <button

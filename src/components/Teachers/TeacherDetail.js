@@ -159,7 +159,7 @@ const TeacherDetail = () => {
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {teacher.name}
                 </h2>
-                <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <p className="text-gray-600 dark:text-gray-400">
                   {teacher.qualification}
                 </p>
               </div>
@@ -173,28 +173,28 @@ const TeacherDetail = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="flex items-center text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <div className="flex items-center text-gray-600 dark:text-gray-400">
                 <Icons.Mail className="w-5 h-5 mr-3" />
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     Email
                   </p>
                   <p className="font-medium">{teacher.email}</p>
                 </div>
               </div>
-              <div className="flex items-center text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <div className="flex items-center text-gray-600 dark:text-gray-400">
                 <Icons.Phone className="w-5 h-5 mr-3" />
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     Phone
                   </p>
                   <p className="font-medium">{teacher.phone}</p>
                 </div>
               </div>
-              <div className="flex items-center text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <div className="flex items-center text-gray-600 dark:text-gray-400">
                 <Icons.Calendar className="w-5 h-5 mr-3" />
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     Joined
                   </p>
                   <p className="font-medium">
@@ -202,10 +202,10 @@ const TeacherDetail = () => {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <div className="flex items-center text-gray-600 dark:text-gray-400">
                 <Icons.Award className="w-5 h-5 mr-3" />
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     Experience
                   </p>
                   <p className="font-medium">{teacher.experience} years</p>
@@ -251,7 +251,7 @@ const TeacherDetail = () => {
                   <p className="text-2xl font-bold text-gray-900 dark:text-white">
                     {teacher.subjects.length}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
                     Subjects
                   </p>
                 </div>
@@ -262,7 +262,7 @@ const TeacherDetail = () => {
                   <p className="text-2xl font-bold text-gray-900 dark:text-white">
                     {teacher.managedClasses.length}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
                     Classes
                   </p>
                 </div>
@@ -273,7 +273,7 @@ const TeacherDetail = () => {
                   <p className="text-2xl font-bold text-gray-900 dark:text-white">
                     {formatCurrency(teacher.salary)}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
                     Salary
                   </p>
                 </div>
@@ -285,7 +285,7 @@ const TeacherDetail = () => {
               <h3 className="text-lg font-semibold text-gray-900 mb-4">
                 Biography
               </h3>
-              <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-gray-600 dark:text-gray-400">
                 {teacher.bio || "No biography provided for this teacher yet."}
               </p>
             </div>
@@ -299,7 +299,7 @@ const TeacherDetail = () => {
               </h3>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">
                     Department
                   </label>
                   <p className="text-gray-900 dark:text-white">
@@ -307,7 +307,7 @@ const TeacherDetail = () => {
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">
                     Qualification
                   </label>
                   <p className="text-gray-900 dark:text-white">
@@ -315,7 +315,7 @@ const TeacherDetail = () => {
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">
                     Address
                   </label>
                   <p className="text-gray-900 dark:text-white">
@@ -323,7 +323,7 @@ const TeacherDetail = () => {
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">
                     Date of Joining
                   </label>
                   <p className="text-gray-900 dark:text-white">
@@ -344,14 +344,14 @@ const TeacherDetail = () => {
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                   {subject.subjectName}
                 </h3>
-                <span className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                <span className="text-sm text-gray-500 dark:text-gray-400">
                   {subject.subjectCode}
                 </span>
               </div>
               <p className="text-sm text-gray-600 mb-3">
                 {subject.department} Department
               </p>
-              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
                 <Icons.Clock className="w-4 h-4 mr-2" />
                 Active Course
               </div>
@@ -360,7 +360,7 @@ const TeacherDetail = () => {
           {teacher.subjects.length === 0 && (
             <div className="col-span-full text-center py-8">
               <Icons.BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-gray-500 dark:text-gray-400">
                 No subjects assigned
               </p>
             </div>
@@ -376,14 +376,14 @@ const TeacherDetail = () => {
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                   {classItem.className}
                 </h3>
-                <span className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                <span className="text-sm text-gray-500 dark:text-gray-400">
                   {classItem.room}
                 </span>
               </div>
               <p className="text-sm text-gray-600 mb-3">
                 {classItem.grade} - Section {classItem.section}
               </p>
-              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
                 <Icons.MapPin className="w-4 h-4 mr-2" />
                 {classItem.room}
               </div>
@@ -392,7 +392,7 @@ const TeacherDetail = () => {
           {teacher.managedClasses.length === 0 && (
             <div className="col-span-full text-center py-8">
               <Icons.Users className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-gray-500 dark:text-gray-400">
                 No classes assigned
               </p>
             </div>
@@ -413,7 +413,7 @@ const TeacherDetail = () => {
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
                 95%
               </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Student Satisfaction
               </p>
             </div>
@@ -424,7 +424,7 @@ const TeacherDetail = () => {
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
                 4.8
               </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Average Rating
               </p>
             </div>
@@ -435,7 +435,7 @@ const TeacherDetail = () => {
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
                 89%
               </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Goal Achievement
               </p>
             </div>
@@ -446,7 +446,7 @@ const TeacherDetail = () => {
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
                 98%
               </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Attendance
               </p>
             </div>

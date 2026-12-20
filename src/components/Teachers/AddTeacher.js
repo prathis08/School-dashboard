@@ -368,7 +368,7 @@ const AddTeacher = () => {
                     Choose Files
                   </label>
                 </div>
-                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   Supported formats: PDF, DOC, DOCX, JPG, PNG (Max 5MB each)
                 </p>
                 {errors.documents && (
@@ -395,7 +395,7 @@ const AddTeacher = () => {
                           <p className="text-sm font-medium text-gray-900 dark:text-white">
                             {file.name}
                           </p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">
                             {(file.size / 1024 / 1024).toFixed(2)} MB
                           </p>
                         </div>

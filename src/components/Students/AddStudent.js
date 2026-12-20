@@ -433,7 +433,7 @@ const AddStudent = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="w-full">
       <div className="w-full">
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
@@ -442,7 +442,7 @@ const AddStudent = () => {
               onClick={handleCancel}
               className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
             >
-              <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400 dark:text-gray-500" />
+              <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
             </button>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
               Add New Student
@@ -785,7 +785,7 @@ const AddStudent = () => {
                   </select>
                   {/* Debug info */}
                   {process.env.NODE_ENV === "development" && (
-                    <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                    <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                       Debug: {gradeOptions.length} grades loaded
                     </div>
                   )}
@@ -1360,7 +1360,7 @@ const AddStudent = () => {
                       className="cursor-pointer flex flex-col items-center"
                     >
                       <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
                         Click to upload photo
                       </span>
                       <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -1401,7 +1401,7 @@ const AddStudent = () => {
                       className="cursor-pointer flex flex-col items-center"
                     >
                       <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
                         Click to upload certificate
                       </span>
                       <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -1444,7 +1444,7 @@ const AddStudent = () => {
                       className="cursor-pointer flex flex-col items-center"
                     >
                       <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
                         Click to upload certificate
                       </span>
                       <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -1489,7 +1489,7 @@ const AddStudent = () => {
                       className="cursor-pointer flex flex-col items-center"
                     >
                       <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
                         Click to upload certificate
                       </span>
                       <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -1532,7 +1532,7 @@ const AddStudent = () => {
                       className="cursor-pointer flex flex-col items-center"
                     >
                       <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
                         Click to upload certificate
                       </span>
                       <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -1573,7 +1573,7 @@ const AddStudent = () => {
                       className="cursor-pointer flex flex-col items-center"
                     >
                       <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
                         Click to upload documents
                       </span>
                       <span className="text-xs text-gray-400 dark:text-gray-500">

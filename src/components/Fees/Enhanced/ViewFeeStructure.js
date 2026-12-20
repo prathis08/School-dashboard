@@ -204,7 +204,7 @@ const ViewFeeStructure = ({ onEdit }) => {
               </div>
 
               {/* Total Fee Summary */}
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg">
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 rounded-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-sm text-gray-600 dark:text-gray-300 mb-1">

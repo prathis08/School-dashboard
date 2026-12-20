@@ -415,7 +415,7 @@ const Settings = () => {
                 <h4 className="text-sm font-medium text-gray-900 dark:text-white">
                   {notification.label}
                 </h4>
-                <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
                   {notification.description}
                 </p>
               </div>
@@ -558,7 +558,7 @@ const Settings = () => {
               <h4 className="text-sm font-medium text-gray-900 dark:text-white">
                 Maintenance Mode
               </h4>
-              <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Put the system in maintenance mode
               </p>
             </div>
@@ -583,7 +583,7 @@ const Settings = () => {
               <h4 className="text-sm font-medium text-gray-900 dark:text-white">
                 Debug Mode
               </h4>
-              <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Enable debug logging
               </p>
             </div>
@@ -604,7 +604,7 @@ const Settings = () => {
               <h4 className="text-sm font-medium text-gray-900 dark:text-white">
                 Auto Backup
               </h4>
-              <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Automatically backup data
               </p>
             </div>

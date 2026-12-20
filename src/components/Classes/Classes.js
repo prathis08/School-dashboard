@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Icons from "../../utils/icons";
 import {
@@ -159,11 +159,15 @@ const Classes = () => {
   });
 
   // Safely extract data from responses
-  const classes = Array.isArray(classesResponse)
-    ? classesResponse
-    : Array.isArray(classesResponse?.data)
-      ? classesResponse.data
-      : [];
+  const classes = useMemo(
+    () =>
+      Array.isArray(classesResponse)
+        ? classesResponse
+        : Array.isArray(classesResponse?.data)
+          ? classesResponse.data
+          : [],
+    [classesResponse],
+  );
 
   const availableTeachers = Array.isArray(teachersResponse)
     ? teachersResponse
@@ -203,12 +207,6 @@ const Classes = () => {
     gradeStrings.length > 0
       ? ["All", ...gradeStrings]
       : ["All", "Grade 9", "Grade 10", "Grade 11", "Grade 12"];
-
-  const getGradeNumber = useCallback((gradeString) => {
-    // Extract number from grade string (e.g., "Grade 9" -> "9", "Grade 10" -> "10")
-    const match = gradeString.match(/\d+/);
-    return match ? match[0] : gradeString;
-  }, []);
 
   // Get prefix for class name based on grade (e.g., "Grade 9" -> "9", "LKG" -> "LKG")
   const getGradePrefix = useCallback((gradeString) => {
@@ -488,10 +486,10 @@ const Classes = () => {
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
               {classItem.className || "Unnamed Class"}
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-gray-600 dark:text-gray-400">
               {classItem.grade || "No Grade"}
             </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               {classItem.room || "No Room"}
             </p>
           </div>
@@ -512,15 +510,15 @@ const Classes = () => {
         </div>
 
         <div className="space-y-3">
-          <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
             <Icons.User className="w-4 h-4 mr-2" />
             Teacher: {teacherName}
           </div>
-          <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
             <Icons.Users className="w-4 h-4 mr-2" />
             Total Students: {studentCount}
           </div>
-          <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
             <Icons.MapPin className="w-4 h-4 mr-2" />
             Room: {classItem.room || "Not Assigned"}
           </div>
@@ -532,7 +530,7 @@ const Classes = () => {
               <p className="text-sm font-semibold text-gray-900 dark:text-white">
                 {studentCount}
               </p>
-              <p className="text-xs text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-xs text-gray-600 dark:text-gray-400">
                 Enrolled
               </p>
             </div>
@@ -561,7 +559,7 @@ const Classes = () => {
     <div className="stat-card">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
             {title}
           </p>
           <p className="text-2xl font-bold text-gray-900 mt-2">{value}</p>
@@ -676,7 +674,7 @@ const Classes = () => {
             >
               {grades.map((grade) => (
                 <option key={grade} value={grade}>
-                  {grade}
+                  {grade === "All" ? "All grades" : grade}
                 </option>
               ))}
             </select>

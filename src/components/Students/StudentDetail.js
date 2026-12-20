@@ -28,7 +28,7 @@ const StudentDetail = () => {
           <h2 className="text-xl font-semibold text-gray-900 mb-2">
             Loading Student Details...
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+          <p className="text-gray-600 dark:text-gray-400">
             Please wait while we fetch the student information.
           </p>
         </div>
@@ -137,7 +137,7 @@ const StudentDetail = () => {
     <div className="bg-gray-50 rounded-lg p-3">
       <div className="flex items-center mb-1">
         {Icon && <Icon className="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" />}
-        <dt className="text-sm font-medium text-gray-600 dark:text-gray-400 dark:text-gray-500">
+        <dt className="text-sm font-medium text-gray-600 dark:text-gray-400">
           {label}
         </dt>
       </div>
@@ -204,7 +204,7 @@ const StudentDetail = () => {
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 {student.name}
               </h2>
-              <p className="text-gray-600 dark:text-gray-400 dark:text-gray-500">
+              <p className="text-gray-600 dark:text-gray-400">
                 Student ID: {student.studentId}
               </p>
               <div className="flex items-center mt-2 space-x-3 flex-wrap gap-y-2">
@@ -240,7 +240,7 @@ const StudentDetail = () => {
             </div>
           </div>
           <div className="text-right">
-            <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               Admitted on
             </p>
             <p className="text-lg font-semibold text-gray-900 dark:text-white">
