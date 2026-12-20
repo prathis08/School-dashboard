@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import {
   TrendingUp,
   TrendingDown,
@@ -16,11 +16,161 @@ import {
 } from "lucide-react";
 import {
   useDashboardStats,
-  useRecentActivity,
   useAttendanceOverview,
   usePerformanceData,
+  useClasses,
 } from "../../hooks/useApiHooks";
+import { getInitials } from "../../utils/initials";
 import { useToast } from "../../context/UIProvider";
+
+const DAY_ORDER = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+const getClassLabel = (cls) =>
+  cls?.className ||
+  [cls?.grade, cls?.section].filter(Boolean).join(" - ") ||
+  cls?.classId ||
+  "Class";
+
+const normalizeSchedule = (schedule) => {
+  if (!schedule) return [];
+
+  let parsed = schedule;
+  if (typeof schedule === "string") {
+    try {
+      parsed = JSON.parse(schedule);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  const entries = [];
+  const pushEntries = (value, fallbackDay = "") => {
+    if (!value) return;
+    if (Array.isArray(value)) {
+      value.forEach((item) => {
+        if (item && typeof item === "object") {
+          if (Array.isArray(item.periods)) {
+            item.periods.forEach((period) =>
+              entries.push({
+                ...period,
+                day: period.day || item.day || fallbackDay,
+              }),
+            );
+          } else if (Array.isArray(item.items)) {
+            item.items.forEach((period) =>
+              entries.push({
+                ...period,
+                day: period.day || item.day || fallbackDay,
+              }),
+            );
+          } else {
+            entries.push({
+              ...item,
+              day: item.day || item.dayOfWeek || fallbackDay,
+            });
+          }
+        } else if (typeof item === "string") {
+          entries.push({ day: fallbackDay, subject: item });
+        }
+      });
+    } else if (typeof value === "object") {
+      entries.push({
+        ...value,
+        day: value.day || value.dayOfWeek || fallbackDay,
+      });
+    }
+  };
+
+  if (Array.isArray(parsed)) {
+    pushEntries(parsed);
+  } else if (parsed && typeof parsed === "object") {
+    if (Array.isArray(parsed.periods)) {
+      parsed.periods.forEach((period) =>
+        entries.push({ ...period, day: period.day || parsed.day || "" }),
+      );
+    } else if (parsed.days && Array.isArray(parsed.days)) {
+      pushEntries(parsed.days);
+    } else {
+      Object.entries(parsed).forEach(([key, value]) => {
+        if (Array.isArray(value)) {
+          pushEntries(value, key);
+        } else if (value && typeof value === "object") {
+          entries.push({
+            ...value,
+            day: value.day || value.dayOfWeek || key,
+          });
+        }
+      });
+    }
+  }
+
+  const grouped = new Map();
+  entries.forEach((entry, index) => {
+    const rawDay = String(
+      entry.day || entry.dayOfWeek || entry.weekday || "",
+    ).trim();
+    const day =
+      DAY_ORDER.find(
+        (d) =>
+          d.toLowerCase() === rawDay.toLowerCase() ||
+          d.toLowerCase().startsWith(
+            rawDay.toLowerCase().slice(0, 3),
+          ),
+      ) ||
+      rawDay ||
+      "Timetable";
+
+    const start = entry.startTime || entry.start_time || "";
+    const end = entry.endTime || entry.end_time || "";
+    const time =
+      [start, end].filter(Boolean).join(" - ") ||
+      entry.time ||
+      entry.period ||
+      "";
+    const subject =
+      entry.subject ||
+      entry.subjectName ||
+      entry.name ||
+      entry.title ||
+      entry.activity ||
+      entry.periodName ||
+      "Period";
+    const room = entry.room || entry.location || "";
+    const teacher =
+      entry.teacher || entry.teacherName || entry.instructor || "";
+
+    if (!grouped.has(day)) grouped.set(day, []);
+    grouped.get(day).push({
+      id: entry.id || `${day}-${index}`,
+      subject,
+      time,
+      room,
+      teacher,
+    });
+  });
+
+  const groups = Array.from(grouped.entries()).map(([day, items]) => ({
+    day,
+    items,
+  }));
+  groups.sort((a, b) => {
+    const aIndex = DAY_ORDER.indexOf(a.day);
+    const bIndex = DAY_ORDER.indexOf(b.day);
+    if (aIndex === -1 && bIndex === -1) return a.day.localeCompare(b.day);
+    if (aIndex === -1) return 1;
+    if (bIndex === -1) return -1;
+    return aIndex - bIndex;
+  });
+  return groups;
+};
 
 // Add Task Popup Component
 const AddTaskPopup = ({
@@ -237,21 +387,58 @@ const Dashboard = () => {
     isLoading: statsLoading,
     error: statsError,
   } = useDashboardStats();
-  const { data: recentActivityData, isLoading: activityLoading } =
-    useRecentActivity();
   const { data: attendanceData, isLoading: attendanceLoading } =
     useAttendanceOverview();
   const { data: performanceChartData, isLoading: performanceLoading } =
     usePerformanceData();
+  const { data: classesResponse, isLoading: classesLoading } = useClasses();
 
   // Check if any data is loading
   const loading =
-    statsLoading || activityLoading || attendanceLoading || performanceLoading;
+    statsLoading || attendanceLoading || performanceLoading;
 
   // Only the stats query is required; optional widgets render empty states.
   const error = statsError;
-  const recentActivities = recentActivityData?.data ?? [];
   const performanceSeries = performanceChartData?.data ?? [];
+
+  const classes = useMemo(() => {
+    if (Array.isArray(classesResponse)) return classesResponse;
+    if (Array.isArray(classesResponse?.data)) return classesResponse.data;
+    return [];
+  }, [classesResponse]);
+
+  const [selectedScheduleClassId, setSelectedScheduleClassId] = useState("");
+
+  useEffect(() => {
+    if (classes.length === 0) {
+      setSelectedScheduleClassId("");
+      return;
+    }
+    setSelectedScheduleClassId((prev) => {
+      if (
+        prev &&
+        classes.some((cls) => String(cls.classId || cls.id) === String(prev))
+      ) {
+        return prev;
+      }
+      const first = classes[0];
+      return String(first.classId || first.id || "");
+    });
+  }, [classes]);
+
+  const selectedScheduleClass = useMemo(
+    () =>
+      classes.find(
+        (cls) =>
+          String(cls.classId || cls.id) === String(selectedScheduleClassId),
+      ) || null,
+    [classes, selectedScheduleClassId],
+  );
+
+  const classScheduleGroups = useMemo(
+    () => normalizeSchedule(selectedScheduleClass?.schedule),
+    [selectedScheduleClass],
+  );
   const attendanceOverview = attendanceData?.data;
   const attendancePercent =
     attendanceOverview && attendanceOverview.total > 0
@@ -286,43 +473,15 @@ const Dashboard = () => {
   // Get user initials from name - memoized to prevent unnecessary re-renders
   const getUserInitials = useCallback(
     (name) => {
-      if (!name || typeof name !== "string") {
-        // Try different possible name fields from userData
-        const possibleNames = [
-          userData?.name,
-          userData?.fullName,
-          userData?.firstName,
-          userData?.username,
-          userData?.displayName,
-          userData?.email?.split("@")[0], // Use email prefix as fallback
-        ];
-
-        for (const possibleName of possibleNames) {
-          if (
-            possibleName &&
-            typeof possibleName === "string" &&
-            possibleName.trim()
-          ) {
-            name = possibleName;
-            break;
-          }
-        }
+      if (name && typeof name === "string") {
+        return getInitials({ name });
       }
-
-      if (!name || typeof name !== "string") {
-        return "U";
-      }
-
-      const initials = name
-        .trim()
-        .split(" ")
-        .filter((n) => n.length > 0)
-        .map((n) => n[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 2);
-
-      return initials || "U";
+      return getInitials({
+        firstName: userData?.firstName || userData?.first_name,
+        lastName: userData?.lastName || userData?.last_name,
+        name: userData?.name || userData?.fullName,
+        email: userData?.email,
+      });
     },
     [userData],
   );
@@ -679,46 +838,95 @@ const Dashboard = () => {
     </div>
   );
 
-  const RecentActivity = () => (
+  const ClassSchedule = () => (
     <div className="card">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between gap-4 mb-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-          Recent Activity
+          Class Schedule
         </h3>
-        <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-          View All
-        </button>
+        <select
+          aria-label="Select class to view schedule"
+          value={selectedScheduleClassId}
+          onChange={(e) => setSelectedScheduleClassId(e.target.value)}
+          disabled={classes.length === 0}
+          className="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent max-w-[190px] disabled:opacity-60"
+        >
+          {classes.length === 0 ? (
+            <option value="">No classes</option>
+          ) : (
+            classes.map((cls) => {
+              const id = String(cls.classId || cls.id || "");
+              return (
+                <option key={id} value={id}>
+                  {getClassLabel(cls)}
+                </option>
+              );
+            })
+          )}
+        </select>
       </div>
-      <div className="space-y-4">
-        {recentActivities.length > 0 ? (
-          recentActivities.map((activity) => {
-            const Icon = activity.icon;
-            return (
-              <div key={activity.id} className="flex items-start">
-                <div className="bg-blue-100 p-2 rounded-lg mr-3">
-                  <Icon className="w-4 h-4 text-blue-600" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-900 dark:text-white">
-                    {activity.title}
-                  </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {activity.time}
-                  </p>
-                </div>
+      {classesLoading ? (
+        <div className="text-center py-8">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-3">
+            Loading classes...
+          </p>
+        </div>
+      ) : classes.length === 0 ? (
+        <div className="text-center py-8">
+          <Calendar className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+          <p className="text-gray-500 dark:text-gray-400 text-sm">
+            No classes yet
+          </p>
+          <p className="text-gray-400 dark:text-gray-500 text-xs">
+            Create a class to view its schedule here
+          </p>
+        </div>
+      ) : !selectedScheduleClass ? null : classScheduleGroups.length === 0 ? (
+        <div className="text-center py-8">
+          <Calendar className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+          <p className="text-gray-500 dark:text-gray-400 text-sm">
+            No schedule set for {getClassLabel(selectedScheduleClass)}
+          </p>
+          <p className="text-gray-400 dark:text-gray-500 text-xs">
+            Add a timetable to this class to see it here
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4 max-h-72 overflow-y-auto pr-1">
+          {classScheduleGroups.map((group) => (
+            <div key={group.day}>
+              <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+                {group.day}
+              </p>
+              <div className="space-y-2">
+                {group.items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-start justify-between gap-3 p-3 rounded-lg bg-blue-50 dark:bg-gray-700/50 border border-blue-100 dark:border-gray-700"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                        {item.subject}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        {item.time && (
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {item.time}
+                          </span>
+                        )}
+                        {item.room && <span>{item.room}</span>}
+                        {item.teacher && <span>{item.teacher}</span>}
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
-            );
-          })
-        ) : (
-          <div className="text-center py-8">
-            <Clock className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-            <p className="text-gray-500 text-sm">No recent activity</p>
-            <p className="text-gray-400 text-xs">
-              Activity will appear here when available
-            </p>
-          </div>
-        )}
-      </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 
@@ -860,7 +1068,7 @@ const Dashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <RecentActivity />
+        <ClassSchedule />
         <Agenda />
       </div>
 

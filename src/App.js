@@ -38,6 +38,7 @@ import Promotions from "./components/Examinations/Promotions";
 import ExamSettings from "./components/Examinations/ExamSettings";
 import Layout from "./components/Layout/Layout";
 import { isAuthenticated } from "./utils/cookies";
+import { getDashboardConfig } from "./utils/dashboardConfig";
 import "./index.css";
 
 // Create a client
@@ -58,6 +59,50 @@ const queryClient = new QueryClient({
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
   return isAuthenticated() ? children : <Navigate to="/login" />;
+};
+
+const getStoredRole = () => {
+  const config = getDashboardConfig();
+  if (config?.role) return String(config.role).toLowerCase();
+  try {
+    const localUser = JSON.parse(localStorage.getItem("user") || "{}");
+    return String(localUser.role || "").toLowerCase();
+  } catch (e) {
+    return "";
+  }
+};
+
+// Blocks hidden modules (e.g. Fees/Teachers for teachers) even on direct URL.
+const FeatureRoute = ({ feature, children }) => {
+  const role = getStoredRole();
+  const config = getDashboardConfig();
+
+  if (role === "teacher" && (feature === "fees" || feature === "teachers")) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  const enabledIds = (config?.features || [])
+    .filter((f) => f.enabled !== false)
+    .map((f) => f.id || f.name);
+
+  if (config && enabledIds.length > 0 && !enabledIds.includes(feature)) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return children;
+};
+
+// Promotion actions are restricted to school admins.
+const AdminRoute = ({ children }) => {
+  const config = getDashboardConfig();
+  const role = getStoredRole();
+  if (
+    role === "admin" ||
+    config?.permissions?.canViewPromotions === true
+  ) {
+    return children;
+  }
+  return <Navigate to="/dashboard" replace />;
 };
 
 function App() {
@@ -83,15 +128,37 @@ function App() {
                           element={<Navigate to="/dashboard" />}
                         />
                         <Route path="/dashboard" element={<Dashboard />} />
-                        <Route path="/teachers" element={<Teachers />} />
-                        <Route path="/teachers/add" element={<AddTeacher />} />
+                        <Route
+                          path="/teachers"
+                          element={
+                            <FeatureRoute feature="teachers">
+                              <Teachers />
+                            </FeatureRoute>
+                          }
+                        />
+                        <Route
+                          path="/teachers/add"
+                          element={
+                            <FeatureRoute feature="teachers">
+                              <AddTeacher />
+                            </FeatureRoute>
+                          }
+                        />
                         <Route
                           path="/teachers/:id"
-                          element={<TeacherDetail />}
+                          element={
+                            <FeatureRoute feature="teachers">
+                              <TeacherDetail />
+                            </FeatureRoute>
+                          }
                         />
                         <Route
                           path="/teachers/:id/edit"
-                          element={<EditTeacher />}
+                          element={
+                            <FeatureRoute feature="teachers">
+                              <EditTeacher />
+                            </FeatureRoute>
+                          }
                         />
                         <Route path="/students" element={<Students />} />
                         <Route path="/students/add" element={<AddStudent />} />
@@ -110,19 +177,45 @@ function App() {
                           path="/subjects/:id"
                           element={<SubjectDetail />}
                         />
-                        <Route path="/fees" element={<Fees />} />
-                        <Route path="/fees/create" element={<FeeCreation />} />
+                        <Route
+                          path="/fees"
+                          element={
+                            <FeatureRoute feature="fees">
+                              <Fees />
+                            </FeatureRoute>
+                          }
+                        />
+                        <Route
+                          path="/fees/create"
+                          element={
+                            <FeatureRoute feature="fees">
+                              <FeeCreation />
+                            </FeatureRoute>
+                          }
+                        />
                         <Route
                           path="/fees/templates"
-                          element={<InstallmentTemplates />}
+                          element={
+                            <FeatureRoute feature="fees">
+                              <InstallmentTemplates />
+                            </FeatureRoute>
+                          }
                         />
                         <Route
                           path="/fees/payment/:studentId"
-                          element={<RecordPayment />}
+                          element={
+                            <FeatureRoute feature="fees">
+                              <RecordPayment />
+                            </FeatureRoute>
+                          }
                         />
                         <Route
                           path="/fees/history/:studentId"
-                          element={<PaymentHistory />}
+                          element={
+                            <FeatureRoute feature="fees">
+                              <PaymentHistory />
+                            </FeatureRoute>
+                          }
                         />
                         <Route
                           path="/examinations"
@@ -134,7 +227,13 @@ function App() {
                         />
                         <Route
                           path="/examinations/promotions"
-                          element={<Promotions />}
+                          element={
+                            <AdminRoute>
+                              <FeatureRoute feature="examinations">
+                                <Promotions />
+                              </FeatureRoute>
+                            </AdminRoute>
+                          }
                         />
                         <Route
                           path="/examinations/settings"

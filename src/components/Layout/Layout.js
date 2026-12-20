@@ -9,6 +9,7 @@ import {
 } from "../../utils/dashboardConfig";
 import { clearAllAuthCookies } from "../../utils/cookies";
 import { getApiBaseUrl } from "../../utils/apiConfig";
+import { getInitials } from "../../utils/initials";
 import { useDashboardConfig, useProfile } from "../../hooks/useApiHooks";
 
 const Layout = ({ children }) => {
@@ -53,6 +54,20 @@ const Layout = ({ children }) => {
       console.log("Enabled features:", enabledFeatures);
     }
   }, [dashboardConfig]);
+
+  const userRole = useMemo(() => {
+    const profileUser = profileData?.data?.user || profileData?.data;
+    if (profileUser?.role) return String(profileUser.role).toLowerCase();
+    if (dashboardConfig?.data?.role) {
+      return String(dashboardConfig.data.role).toLowerCase();
+    }
+    try {
+      const localUser = JSON.parse(localStorage.getItem("user") || "{}");
+      return String(localUser.role || "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }, [profileData, dashboardConfig]);
 
   // Filter menu items based on enabled features from API
   const menuItems = useMemo(() => {
@@ -148,8 +163,24 @@ const Layout = ({ children }) => {
       .filter((feature) => feature.enabled)
       .map((feature) => feature.id);
 
-    return allMenuItems.filter((item) => enabledFeatureIds.includes(item.id));
-  }, [dashboardConfig]);
+    // Promotion actions are admin-only; hide the submenu for every other role.
+    const canViewPromotions =
+      dashboardConfig.data.permissions?.canViewPromotions ??
+      userRole === "admin";
+
+    return allMenuItems
+      .filter((item) => enabledFeatureIds.includes(item.id))
+      .map((item) => {
+        if (!item.isDropdown || !item.subItems) return item;
+        return {
+          ...item,
+          subItems: item.subItems.filter(
+            (sub) => sub.id !== "exams-promotions" || canViewPromotions,
+          ),
+        };
+      })
+      .filter((item) => !item.isDropdown || item.subItems.length > 0);
+  }, [dashboardConfig, userRole]);
 
   const otherItems = useMemo(
     () => [
@@ -274,21 +305,44 @@ const Layout = ({ children }) => {
 
   // Get user data from profile API or fallback to localStorage
   const getUserInfo = () => {
-    if (profileData?.data?.user) {
-      const user = profileData.data.user;
+    const profileUser = profileData?.data?.user || profileData?.data;
+    if (profileUser && (profileUser.firstName || profileUser.email)) {
+      const user = profileUser;
       return {
-        name: `${user.firstName || ""} ${user.lastName || ""}`.trim(),
+        name:
+          `${user.firstName || ""} ${user.lastName || ""}`.trim() ||
+          user.email ||
+          "User",
         email: user.email || "",
-        firstInitial: user.firstName?.charAt(0).toUpperCase() || "U",
+        initials: getInitials({
+          firstName: user.firstName,
+          lastName: user.lastName,
+          name: user.name,
+          email: user.email,
+        }),
       };
     }
 
     // Fallback to localStorage
-    const localUser = JSON.parse(localStorage.getItem("user") || "{}");
+    let localUser = {};
+    try {
+      localUser = JSON.parse(localStorage.getItem("user") || "{}");
+    } catch (e) {
+      localUser = {};
+    }
+    const firstName = localUser.firstName || localUser.first_name || "";
+    const lastName = localUser.lastName || localUser.last_name || "";
+    const fullName =
+      `${firstName} ${lastName}`.trim() || localUser.name || "";
     return {
-      name: localUser.name || "User",
-      email: localUser.email || "user@example.com",
-      firstInitial: localUser.name?.charAt(0).toUpperCase() || "U",
+      name: fullName || localUser.email || "User",
+      email: localUser.email || "",
+      initials: getInitials({
+        firstName,
+        lastName,
+        name: localUser.name,
+        email: localUser.email,
+      }),
     };
   };
 
@@ -438,9 +492,9 @@ const Layout = ({ children }) => {
             onClick={() => navigate("/profile")}
             className="flex items-center mb-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors duration-200"
           >
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
               <span className="text-white font-medium text-sm">
-                {userInfo.firstInitial}
+                {userInfo.initials}
               </span>
             </div>
             <div className="ml-3 flex-1">
@@ -559,9 +613,9 @@ const Layout = ({ children }) => {
                 onClick={() => navigate("/profile")}
                 className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors duration-200"
               >
-                <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                  <span className="text-white font-medium text-sm">
-                    {userInfo.firstInitial}
+                <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white font-medium text-xs">
+                    {userInfo.initials}
                   </span>
                 </div>
                 <div className="ml-3 hidden md:block">
